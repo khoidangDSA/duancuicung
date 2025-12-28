@@ -1,0 +1,264 @@
+/* PRODUCT PAGES STYLES */
+body {
+    background: #171E26;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* BACK HOME */
+.back-home {
+    margin: 20px auto 0;
+    max-width: 1200px;
+    padding: 0 15px;
+}
+
+.back-home a {
+    border-radius: 30px;
+    padding: 8px 20px;
+    transition: 0.3s;
+    font-size: 0.95rem;
+}
+
+.back-home a:hover {
+    background: #00ffd5;
+    color: #000;
+}
+
+/* TITLE */
+.section-title {
+    text-align: center;
+    margin: 30px 0 20px;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    position: relative;
+    padding: 0 15px;
+}
+
+.section-title::after {
+    content: "";
+    width: 100px;
+    height: 3px;
+    background: #00ffd5;
+    display: block;
+    margin: 15px auto 0;
+}
+
+/* SEARCH + SORT */
+.control-bar {
+    max-width: 1000px;
+    margin: 0 auto 30px;
+    display: flex;
+    gap: 15px;
+    padding: 0 15px;
+}
+
+/* PRODUCT CARD */
+.product-card {
+    background: linear-gradient(180deg, #1f2933, #111827);
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    height: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 255, 213, 0.2);
+    border-color: #00ffd5;
+}
+
+.product-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.product-card h5 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    flex-grow: 1;
+}
+
+.price {
+    color: #00ffd5;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+/* PRODUCT GRID */
+#productList .col-md-4 {
+    margin-bottom: 25px;
+}
+
+/* MODAL */
+.modal-content {
+    background: #111827;
+    color: white;
+    border: 1px solid #00ffd5;
+    border-radius: 12px;
+}
+
+.modal-body {
+    padding: 25px;
+}
+
+.modal-body img {
+    border-radius: 10px;
+    width: 100%;
+    height: auto;
+    max-height: 350px;
+    object-fit: cover;
+}
+
+.modal-body h4 {
+    color: #00ffd5;
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.modal-body ul li {
+    margin-bottom: 10px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.modal-body ul li b {
+    color: #00ffd5;
+    min-width: 100px;
+    display: inline-block;
+}
+
+#modalPrice {
+    color: #00ffd5;
+    font-size: 1.8rem;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* RESPONSIVE DESIGN */
+/* Mobile (under 576px) */
+@media (max-width: 576px) {
+    .back-home {
+        margin: 15px auto 0;
+        text-align: center;
+    }
+    
+    .back-home a {
+        padding: 6px 16px;
+        font-size: 0.9rem;
+    }
+    
+    .section-title {
+        margin: 20px 0 15px;
+        font-size: 1.6rem;
+    }
+    
+    .control-bar {
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    
+    .product-card {
+        padding: 12px;
+    }
+    
+    .product-img {
+        height: 180px;
+    }
+    
+    .product-card h5 {
+        font-size: 1rem;
+    }
+    
+    .price {
+        font-size: 1.1rem;
+    }
+    
+    .modal-body {
+        padding: 15px;
+    }
+    
+    .modal-body h4 {
+        font-size: 1.3rem;
+    }
+    
+    .modal-body ul li {
+        font-size: 0.9rem;
+    }
+    
+    #modalPrice {
+        font-size: 1.5rem;
+    }
+}
+
+/* Tablet (768px to 992px) */
+@media (min-width: 768px) and (max-width: 992px) {
+    .product-img {
+        height: 200px;
+    }
+    
+    .product-card h5 {
+        font-size: 1.05rem;
+    }
+}
+
+/* Small Desktop (992px to 1200px) */
+@media (min-width: 992px) and (max-width: 1200px) {
+    .container {
+        max-width: 960px;
+    }
+}
+
+/* Large Desktop (over 1200px) */
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1140px;
+    }
+}
+
+/* Very small mobile (under 360px) */
+@media (max-width: 360px) {
+    .product-img {
+        height: 160px;
+    }
+    
+    .section-title {
+        font-size: 1.4rem;
+    }
+}
+
+/* Modal responsive */
+@media (max-width: 768px) {
+    .modal-body .row {
+        flex-direction: column;
+    }
+    
+    .modal-body .col-md-6 {
+        width: 100%;
+    }
+    
+    .modal-body img {
+        max-height: 250px;
+        margin-bottom: 20px;
+    }
+}
+
+/* Animation for product cards */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.product {
+    animation: fadeIn 0.5s ease forwards;
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đèn xe - FullStack Auto Shop</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="Đèn xe ô tô cao cấp">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="product-style.css">
+</head>
+<body>
+<!-- BACK -->
+<div class="back-home">
+    <a href="index.html" class="btn btn-outline-light">
+        ← Quay lại trang chủ
+    </a>
+</div>
+
+<h2 class="section-title">ĐÈN</h2>
+
+<!-- SEARCH + SORT -->
+<div class="control-bar">
+    <input type="text" id="searchInput" class="form-control" placeholder="Tìm sản phẩm...">
+    <select id="sortSelect" class="form-select">
+        <option value="default">Sắp xếp</option>
+        <option value="low">Giá thấp → cao</option>
+        <option value="high">Giá cao → thấp</option>
+    </select>
+</div>
+
+<!-- PRODUCT LIST -->
+<div class="container px-3 px-md-4">
+    <div class="row g-4" id="productList">
+
+        <!-- ĐÈN LED -->
+        <div class="col-md-4 product" data-name="den led" data-price="3200000">
+            <div class="product-card" data-bs-toggle="modal" data-bs-target="#productModal"
+            onclick="showDetail(
+            'Đèn LED pha',
+            '3.200.000đ',
+            'images/denled1.jpg',
+            'LED cao cấp',
+            'Hầu hết các dòng xe',
+            'Trắng 6000K',
+            'Cắm zin',
+            '12 tháng'
+            )">
+                <img src="images/denled.jpg" class="product-img">
+                <h5 class="mt-3">Đèn LED pha</h5>
+                <p class="price">3.200.000đ</p>
+            </div>
+        </div>
+
+        <!-- BI LASER -->
+        <div class="col-md-4 product" data-name="bi laser" data-price="6800000">
+            <div class="product-card" data-bs-toggle="modal" data-bs-target="#productModal"
+            onclick="showDetail(
+            'Đèn Bi Laser',
+            '6.800.000đ',
+            'images/denbi1.jpg',
+            'Laser + LED',
+            'Sedan / SUV',
+            'Trắng xanh',
+            'Lắp chuyên nghiệp',
+            '24 tháng'
+            )">
+                <img src="images/denbi.png" class="product-img">
+                <h5 class="mt-3">Đèn Bi Laser</h5>
+                <p class="price">6.800.000đ</p>
+            </div>
+        </div>
+
+        <!-- ĐÈN HẬU -->
+        <div class="col-md-4 product" data-name="den hau" data-price="4500000">
+            <div class="product-card" data-bs-toggle="modal" data-bs-target="#productModal"
+            onclick="showDetail(
+            'Đèn hậu LED',
+            '4.500.000đ',
+            'images/denhau.jpg',
+            'LED nguyên cụm',
+            'Theo dòng xe',
+            'Đỏ khói',
+            'Cắm zin',
+            '12 tháng'
+            )">
+                <img src="images/denhau1.jpg" class="product-img">
+                <h5 class="mt-3">Đèn hậu LED</h5>
+                <p class="price">4.500.000đ</p>
+            </div>
+        </div>
+
+        <!-- ĐÈN GẦM (HÀNG MỚI) -->
+        <div class="col-md-4 product" data-name="den gam" data-price="1900000">
+            <div class="product-card" data-bs-toggle="modal" data-bs-target="#productModal"
+            onclick="showDetail(
+            'Đèn gầm LED',
+            '1.900.000đ',
+            'images/dengam1.jpg',
+            'LED chống nước',
+            'Hầu hết xe',
+            'Vàng / Trắng',
+            'Cắm zin',
+            '6 tháng'
+            )">
+                <img src="images/dengam.jpg" class="product-img">
+                <h5 class="mt-3">Đèn gầm LED</h5>
+                <p class="price">1.900.000đ</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="productModal">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6 text-center">
+                        <img id="modalImg" class="img-fluid">
+                    </div>
+                    <div class="col-md-6">
+                        <h4 id="modalTitle"></h4>
+                        <ul class="list-unstyled mt-3">
+                            <li><b>Chất liệu:</b> <span id="modalMaterial"></span></li>
+                            <li><b>Tương thích:</b> <span id="modalFit"></span></li>
+                            <li><b>Màu sắc:</b> <span id="modalColor"></span></li>
+                            <li><b>Lắp đặt:</b> <span id="modalInstall"></span></li>
+                            <li><b>Bảo hành:</b> <span id="modalWarranty"></span></li>
+                        </ul>
+                        <h3 class="price mt-3" id="modalPrice"></h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function showDetail(name, price, img, material, fit, color, install, warranty) {
+    modalTitle.innerText = name;
+    modalPrice.innerText = price;
+    modalImg.src = img;
+    modalMaterial.innerText = material;
+    modalFit.innerText = fit;
+    modalColor.innerText = color;
+    modalInstall.innerText = install;
+    modalWarranty.innerText = warranty;
+}
+
+/* SEARCH */
+searchInput.addEventListener("input", function () {
+    let value = this.value.toLowerCase();
+    document.querySelectorAll(".product").forEach(p => {
+        p.style.display = p.dataset.name.includes(value) ? "block" : "none";
+    });
+});
+
+/* SORT */
+sortSelect.addEventListener("change", function () {
+    let items = [...document.querySelectorAll(".product")];
+    let list = document.getElementById("productList");
+
+    if (this.value === "low")
+        items.sort((a,b)=>a.dataset.price-b.dataset.price);
+    if (this.value === "high")
+        items.sort((a,b)=>b.dataset.price-a.dataset.price);
+
+    items.forEach(i=>list.appendChild(i));
+});
+
+// Close modal when clicking outside on mobile
+document.addEventListener('DOMContentLoaded', function() {
+    var productModal = document.getElementById('productModal');
+    
+    if (productModal) {
+        productModal.addEventListener('click', function(e) {
+            if (e.target === productModal) {
+                var modal = bootstrap.Modal.getInstance(productModal);
+                if (modal) {
+                    modal.hide();
+                }
+            }
+        });
+    }
+    
+    // Prevent body scroll when modal is open on mobile
+    productModal.addEventListener('show.bs.modal', function () {
+        document.body.style.overflow = 'hidden';
+    });
+    
+    productModal.addEventListener('hidden.bs.modal', function () {
+        document.body.style.overflow = 'auto';
+    });
+});
+</script>
+
+</body>
+</html>
